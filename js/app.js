@@ -100,13 +100,18 @@
       sel.innerHTML = sts.map(({ b, s }) => `<option value="${esc(b.id)}">${esc(b.name)} · ${isOpen(s) ? "Abierto" : "Cerrado"}</option>`).join("");
       if (v) sel.value = v;
     });
+    const KANA = { equipetrol: "エキペトロル", "las-palmas": "ラスパルマス" };
     $("[data-branches]").innerHTML = sts.map(({ b, s }) => {
       const cls = s.state === "open" ? "" : s.state === "soon" ? " status--soon" : " status--closed";
       const rows = [1, 2, 3, 4, 5, 6, 0].map((d) => {
         const h = B.hoursFor(b.id, d).map((x) => x.join("–")).join(" · ") || "Cerrado";
         return `<li class="${d === t.day ? "today" : ""}"><span>${B.DAYS[d][0].toUpperCase() + B.DAYS[d].slice(1)}</span><span>${h}</span></li>`;
       }).join("");
-      return `<article class="branch reveal in">
+      return `<article class="branch${isOpen(s) ? " is-lit" : ""}">
+        <div class="lantern" aria-hidden="true"><span class="lantern__cord"></span><span class="lantern__cap"></span>
+          <span class="lantern__body"><span class="lantern__kana" lang="ja">${KANA[b.id] || "服部"}</span></span>
+          <span class="lantern__cap lantern__cap--b"></span><span class="lantern__tassel"></span></div>
+        <div class="branch__info">
         <span class="status${cls}"><span class="dot ${isOpen(s) ? "on" : ""}"></span>${esc(statusLabel(s))}</span>
         <h3>${esc(b.name)}</h3>
         <p class="branch__addr ${b.address ? "" : "missing"}">${b.address ? esc(b.address) : "Dirección exacta: consúltala por WhatsApp"}</p>
@@ -114,56 +119,38 @@
         <div class="branch__links">
           ${b.maps ? `<a class="btn btn--ink btn--sm" href="${esc(b.maps)}" target="_blank" rel="noopener">Cómo llegar ↗</a>` : ""}
           <a class="btn btn--wa btn--sm" href="${WA(b.whatsapp, "Hola Hattori " + b.name + " 👋")}" target="_blank" rel="noopener">WhatsApp ${esc(b.whatsapp.slice(3))}</a>
-        </div></article>`;
+        </div></div></article>`;
     }).join("");
   }
 
-  /* ------------------------------------------------------------ hero card stack (real dish photos) */
-  const feat = B.featured.map((id) => CAT[id]).filter(Boolean);
-  let stackI = 0, stackTimer;
+  /* ------------------------------------------------------------ hero plate caption */
   const priceHTML = (it) => typeof it.price === "number" ? `<p class="price"><small>${B.config.currency}</small>${it.price}</p>` : `<span class="mi__price ask">Consultar</span>`;
-  function renderStack() {
-    $("[data-stack]").innerHTML = feat.map((it, i) => `
-      <article class="dish" data-i="${i}" aria-label="${i + 1} de ${feat.length}: ${esc(it.name)}">
-        <div class="dish__art"><img src="${esc(it.img)}" alt="${esc(it.name)} de Hattori" width="600" height="800" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
-          ${it.star ? `<span class="dish__badge">Favorito</span>` : ""}<span class="dish__cat">${esc(it.catName)}</span></div>
-        <div class="dish__body"><h3 class="dish__name">${esc(it.name)}</h3>
-        <p class="dish__desc">${esc(it.desc)}</p>
-        <div class="dish__foot">${priceHTML(it)}
-          <button class="btn btn--red" data-add="${esc(it.id)}">Agregar</button></div></div>
-      </article>`).join("");
-    layoutStack();
+  function renderHero() {
+    const it = CAT["fettuccine-saltado"]; const el = $("[data-hero-dish]"); if (!it || !el) return;
+    el.innerHTML = `<span class="stage__label">En el plato</span><b class="stage__name">${esc(it.name)}</b>
+      <span class="stage__price">${money(it.price)}</span><button class="add add--gold" data-add="${esc(it.id)}" aria-label="Agregar ${esc(it.name)}">+</button>`;
   }
-  function layoutStack() {
-    $$(".dish").forEach((el) => {
-      const i = +el.dataset.i, pos = (i - stackI + feat.length) % feat.length;
-      el.dataset.pos = pos > 2 ? "hide" : pos; el.style.zIndex = feat.length - pos; el.inert = pos !== 0;
-    });
-    $("[data-stack-count]").textContent = `${stackI + 1} / ${feat.length}`;
-  }
-  function stackGo(d) { stackI = (stackI + d + feat.length) % feat.length; layoutStack(); }
-  $("[data-stack-next]").addEventListener("click", () => { stackGo(1); restartStack(); });
-  $("[data-stack-prev]").addEventListener("click", () => { stackGo(-1); restartStack(); });
-  function restartStack() { clearInterval(stackTimer); if (!reduced && !document.hidden) stackTimer = setInterval(() => stackGo(1), 6500); }
-  $("#stack").addEventListener("mouseenter", () => clearInterval(stackTimer));
-  $("#stack").addEventListener("mouseleave", restartStack);
-  $("#stack").addEventListener("focusin", () => clearInterval(stackTimer));
-  document.addEventListener("visibilitychange", restartStack);
-  let tx = null;
-  $("#stack").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
-  $("#stack").addEventListener("touchend", (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) { stackGo(dx < 0 ? 1 : -1); restartStack(); } tx = null; });
 
   /* ------------------------------------------------------------ signatures (photo rows) + menu sheet */
+  // Kaiten plate colour = price band (shown in the legend under the belt)
+  const rimOf = (p) => typeof p !== "number" ? "var(--sumi-2)" : p >= 100 ? "var(--gold)" : p >= 80 ? "var(--shu)" : "var(--kinari)";
   function renderSigs() {
-    const ids = ["acevichado-roll", "tartar-roll", "fettuccine-saltado", "sashimi-bowl", "fried-roll", "tabla-mix-hatt"].filter((id) => CAT[id]);
-    $("[data-sigs]").innerHTML = ids.map((id) => {
+    const ids = ["acevichado-roll", "tartar-roll", "fettuccine-saltado", "sashimi-bowl", "fried-roll", "acevi-roll", "tabla-mix-hatt"].filter((id) => CAT[id]);
+    const plate = (id, clone) => {
       const it = CAT[id];
-      return `<li class="sig reveal">${it.img ? `<img class="sig__img" src="${esc(it.img)}" alt="" width="160" height="200" loading="lazy">` : `<span class="sig__img sig__img--logo" aria-hidden="true"></span>`}
-        <div><span class="sig__no"></span><h3 class="sig__name">${esc(it.name)}${it.star ? `<span class="sig__tag">Favorito</span>` : it.share ? `<span class="sig__tag">Para compartir</span>` : ""}</h3><p class="sig__desc">${esc(it.desc)}${it.size ? " · " + esc(it.size) : ""}</p></div>
-        ${priceHTML(it)}<button class="add" data-add="${esc(id)}" aria-label="Agregar ${esc(it.name)}">+</button>
-      </li>`;
-    }).join("");
+      return `<li class="plato"${clone ? ' aria-hidden="true" inert' : ""} style="--rim:${rimOf(it.price)}">
+        <div class="plato__dish">${it.img ? `<img src="${esc(it.img)}" alt="${clone ? "" : esc(it.name) + " de Hattori"}" width="300" height="300" loading="lazy" draggable="false">` : `<span class="plato__logo" aria-hidden="true"></span>`}</div>
+        <div class="plato__tag">
+          ${it.star ? `<span class="hanko hanko--sm" lang="ja" title="Favorito">好</span>` : it.share ? `<span class="hanko hanko--sm" lang="ja" title="Para compartir">共</span>` : ""}
+          <h3 class="plato__name">${esc(it.name)}</h3>
+          <p class="plato__desc">${esc(it.desc)}${it.size ? " · " + esc(it.size) : ""}</p>
+          <div class="plato__foot">${priceHTML(it)}<button class="add" data-add="${esc(id)}" aria-label="Agregar ${esc(it.name)}"${clone ? ' tabindex="-1"' : ""}>+</button></div>
+        </div></li>`;
+    };
+    $("[data-sigs]").innerHTML = ids.map((id) => plate(id)).join("") + ids.map((id) => plate(id, true)).join("");
   }
+  // Category brush-kanji shown beside each column of the carta
+  const CAT_JP = { entradas: "前菜", rolls: "巻物", especiales: "特選", sashimi: "刺身", gunkan: "握り", ceviches: "酢〆", bowls: "丼", calientes: "温菜", compartir: "盛合", ninos: "子供", postres: "甘味", nuevos: "新作" };
   let activeTab = "rolls", query = "";
   function renderTabs() {
     const tabs = [{ id: "all", name: "Todo" }].concat(B.menu.map((c) => ({ id: c.id, name: c.name })));
@@ -185,7 +172,7 @@
     const cols = cats.map((c) => {
       const items = c.items.filter((it) => !q || norm(it.name + " " + it.desc + " " + c.name).includes(q));
       if (!items.length) return "";
-      return `<div class="sheet__col"><h3>${esc(c.name)}</h3><div class="colhead"><span>Plato</span><span>Bs</span></div>${items.map(itemHTML).join("")}</div>`;
+      return `<div class="sheet__col"><h3>${CAT_JP[c.id] ? `<span class="sheet__jp" lang="ja" aria-hidden="true">${CAT_JP[c.id]}</span>` : ""}${esc(c.name)}</h3><div class="colhead"><span>Plato</span><span>Bs</span></div>${items.map(itemHTML).join("")}</div>`;
     }).join("");
     const sheet = $("[data-sheet]");
     sheet.classList.toggle("sheet--one", cats.length === 1 && !q);
@@ -195,10 +182,10 @@
   $("[data-menu-search]").addEventListener("input", (e) => { query = e.target.value; renderSheet(); });
 
   function renderLunch() {
-    $("[data-lunch]").innerHTML = B.lunch.items.map((it) => `<li class="lunch__it">
-      <div><h3>${esc(it.name)}</h3><p>${esc(it.desc)}</p></div>
-      <span class="lunch__price"><small>${B.config.currency}</small>${it.price}</span>
-      <button class="add add--gold" data-add="${esc(it.id)}" aria-label="Agregar ${esc(it.name)} (medio día)">+</button></li>`).join("");
+    $("[data-lunch]").innerHTML = B.lunch.items.map((it, i) => `<li class="bento__cell bento__cell--${i + 1}">
+      <h3>${esc(it.name)}</h3><p>${esc(it.desc)}</p>
+      <div class="bento__foot"><span class="lunch__price"><small>${B.config.currency}</small>${it.price}</span>
+      <button class="add add--gold" data-add="${esc(it.id)}" aria-label="Agregar ${esc(it.name)} (medio día)">+</button></div></li>`).join("");
   }
   function renderStory() {
     const s = B.story;
@@ -367,8 +354,8 @@
     window.open(url, "_blank", "noopener");
     const s = $("[data-success]"); s.hidden = false;
     s.innerHTML = res.code
-      ? `<b>¡Pedido ${esc(res.code)} registrado! 🍣</b><p>Te abrimos WhatsApp con todo listo. Si no se abrió, <a href="${esc(url)}" target="_blank" rel="noopener">toca aquí</a>.</p><a class="btn btn--gold" href="${esc(trackUrl(res.tracking_token))}">📍 Seguir mi pedido</a>`
-      : `<b>¡Listo! 🍣</b><p>Te abrimos WhatsApp con tu mensaje. Si no se abrió, <a href="${esc(url)}" target="_blank" rel="noopener">toca aquí</a>.</p>`;
+      ? `<span class="hanko hanko--stamp" lang="ja" aria-hidden="true">受付</span><b>¡Pedido ${esc(res.code)} registrado! 🍣</b><p>Te abrimos WhatsApp con todo listo. Si no se abrió, <a href="${esc(url)}" target="_blank" rel="noopener">toca aquí</a>.</p><a class="btn btn--gold" href="${esc(trackUrl(res.tracking_token))}">📍 Seguir mi pedido</a>`
+      : `<span class="hanko hanko--stamp" lang="ja" aria-hidden="true">受付</span><b>¡Listo! 🍣</b><p>Te abrimos WhatsApp con tu mensaje. Si no se abrió, <a href="${esc(url)}" target="_blank" rel="noopener">toca aquí</a>.</p>`;
     if (isOrder()) {
       saveMyOrder({ id: res.code || "WEB-" + Date.now().toString(36).toUpperCase(), at: Date.now(), branch: b.id, service: intent(), cart: { ...cart }, track: res.tracking_token || null });
       clientRef = null;
@@ -554,9 +541,80 @@
   function stopSpeaking() { if ("speechSynthesis" in window) speechSynthesis.cancel(); }
   function stopVoice() { stopSpeaking(); if (rec) rec.abort(); voiceOn = false; if (wake) { wake.release().catch(() => {}); wake = null; } setVoice("idle"); }
 
+  /* ------------------------------------------------------------ motion: noren, rail, manifesto, plate */
+  function wireMotion() {
+    // Noren: CSS opens it; we remember it for the session and remove it from the DOM afterwards
+    const noren = $("[data-noren]");
+    if (document.documentElement.classList.contains("intro")) {
+      try { sessionStorage.setItem("hattori.noren", "1"); } catch { /* private mode */ }
+      const done = () => { if (noren) noren.remove(); };
+      noren && noren.addEventListener("click", () => { document.documentElement.classList.add("intro-skip"); setTimeout(done, 700); });
+      setTimeout(done, 2900);
+    } else if (noren) noren.remove();
+
+    // Course rail: highlight the course on screen
+    const links = $$("[data-rail-for]");
+    if ("IntersectionObserver" in window && links.length) {
+      const ro = new IntersectionObserver((es) => es.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle("on", a.dataset.railFor === en.target.id));
+      }), { rootMargin: "-45% 0px -50% 0px" });
+      links.forEach((a) => { const sec = document.getElementById(a.dataset.railFor); if (sec) ro.observe(sec); });
+    }
+
+    // Manifesto: words light up one by one as it scrolls past
+    const mt = $("[data-words]");
+    if (mt) {
+      mt.innerHTML = mt.textContent.trim().split(/\s+/).map((w) => `<span class="w${/peruana|japonesa|infinitas/i.test(w) ? " k" : ""}">${esc(w)}</span> `).join("");
+      const ws = $$(".w", mt);
+      const light = () => {
+        const r = mt.getBoundingClientRect(), vh = innerHeight;
+        const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+        const n = Math.round(p * ws.length);
+        ws.forEach((w, i) => w.classList.toggle("lit", reduced || i < n));
+      };
+      addEventListener("scroll", light, { passive: true }); light();
+    }
+
+    // Counters (real numbers from data.js)
+    const total = B.menu.reduce((s, c) => s + c.items.length, 0);
+    const counts = { dishes: total, branches: B.branches.length };
+    $$("[data-count]").forEach((el) => {
+      const to = counts[el.dataset.count]; if (to == null) return;
+      if (reduced || !("IntersectionObserver" in window)) { el.textContent = to; return; }
+      const co = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return; co.disconnect();
+        const t0 = performance.now(), dur = 1400;
+        const tick = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      }, { threshold: 0.6 });
+      co.observe(el);
+    });
+
+    // Hero plate: turns a little faster as you scroll, tilts toward the pointer
+    const stage = $("[data-stage]"), tilt = $("[data-tilt]");
+    if (stage && tilt && !reduced) {
+      let raf = 0, mx = 0, my = 0;
+      const apply = () => { raf = 0; tilt.style.setProperty("--rx", (my * -6).toFixed(2) + "deg"); tilt.style.setProperty("--ry", (mx * 8).toFixed(2) + "deg"); tilt.style.setProperty("--spin", (scrollY * 0.12).toFixed(1) + "deg"); };
+      const queue = () => { if (!raf) raf = requestAnimationFrame(apply); };
+      if (matchMedia("(pointer: fine)").matches) {
+        $("#top").addEventListener("pointermove", (e) => { const r = stage.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; queue(); });
+        $("#top").addEventListener("pointerleave", () => { mx = my = 0; queue(); });
+      }
+      addEventListener("scroll", () => { if (scrollY < innerHeight * 1.5) queue(); }, { passive: true });
+    }
+
+    // Kaiten belt: pause while a plate has keyboard focus (CSS handles hover)
+    const belt = $("[data-belt]");
+    if (belt) { belt.addEventListener("focusin", () => belt.classList.add("is-paused")); belt.addEventListener("focusout", () => belt.classList.remove("is-paused")); }
+
+    // Order slip number: today's date, like a paper denpyō
+    const no = $("[data-slip-no]"); if (no) { const t = B.localParts(new Date()); no.textContent = t.date.slice(5).replace("-", "") + "-" + t.hhmm.replace(":", ""); }
+  }
+
   /* ------------------------------------------------------------ boot */
   $("[data-year]").textContent = new Date().getFullYear();
-  renderStack(); renderSigs(); renderTabs(); renderSheet(); renderLunch(); renderStory(); renderReels(); renderFeed(); renderPicker(); wireVideos();
+  renderHero(); renderSigs(); renderTabs(); renderSheet(); renderLunch(); renderStory(); renderReels(); renderFeed(); renderPicker(); wireVideos();
   renderLive(); setInterval(renderLive, 60000);
-  renderCart(); gotoStep(1, true); observeReveal(); restartStack(); onScroll();
+  renderCart(); gotoStep(1, true); observeReveal(); onScroll(); wireMotion();
 })();

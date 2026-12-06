@@ -30,18 +30,24 @@ tests/                   npm test (tools + server guards) · tests/db (SQL behav
 
 ## Design
 
-An editorial Nikkei direction (sumi ink · washi paper · vermilion · gold; Shippori Mincho + Manrope + IBM Plex Mono; seigaiha wave motif), with UX patterns taken from Mobbin references:
+**"Omakase en tinta"**: the homepage is served like an omakase, one course at a time, with kanji numerals as section markers and a course rail on wide screens. Black + gold come from Hattori's logo and menu; sumi ink, washi paper, shu vermilion (hanko seals) and urushi lacquer red come from the Japanese side of Nikkei.
 
-| Pattern | Reference |
+| Course | What it is |
 |---|---|
-| Centred serif wordmark + info flanks ("Abierto hoy hasta…"), typeset menu sheet | Monte |
-| Bag slide-over, order-context bar, step-by-step tracking | sweetgreen |
-| Delivery / Retiro segmented control, two-column checkout with summary | Uber Eats, DoorDash |
-| Big "signature" rows | CHOPT, Chipotle |
-| Floating store/cart bar on mobile | Starbucks |
-| Kanban order board | Slack lists, HubSpot help desk |
+| Entrance | A noren curtain with 服部 parts on load (once per session, skipped with reduced motion, click to skip) |
+| 序 Hero | A gold ensō brushed in around a slowly turning top-down plate (Fettuccine Saltado), a ring of real ingredients, a hanko seal, and the order ticket |
+| Manifesto | Words light up as you scroll, over the chopsticks shot; dish and branch counts come from `data.js` |
+| 一 Firmas | A kaiten conveyor belt; the plate colour is the price band, as in a real kaiten (legend under the belt). Pauses on hover/focus |
+| 二 Carta | Typeset menu on washi, each category with its brush kanji |
+| 三 Medio día | The lunch menu as a lacquered bentō box with chopsticks |
+| 四 Experiencia | The reel inside a katōmado (bell-shaped temple window); 心を込めて = "con sentimiento" |
+| 五 Sucursales | One paper lantern per branch, lit when that branch is open right now |
+| 六 Pedir | The 4-step funnel as a paper order slip (伝票) with a 受付 stamp on success |
+| Footer | ごちそうさま ("gracias por la comida") |
 
-The palette and logo come from Hattori's own assets (see "Sources" below).
+Type: Fraunces + Allura (closest open fonts to the menu's Larken and Eyesome Script), Manrope, IBM Plex Mono; Shippori Mincho and Yuji Syuku for Japanese, subset to the characters used (`&text=` in the font URL). If you add Japanese text, add its characters to that URL. Hero plate crop: `assets/img/plate-fettuccine.webp` (from the Instagram photo). Washi grain: `assets/brand/washi.png`.
+
+UX patterns kept from Mobbin references: bag slide-over and order-context bar (sweetgreen), Delivery / Retiro segmented control and two-column checkout (Uber Eats, DoorDash), floating store/cart bar on mobile (Starbucks), kanban order board in /admin (Slack lists, HubSpot).
 
 ## HattorIA (the assistant)
 

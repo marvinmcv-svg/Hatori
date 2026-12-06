@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hattori · Cocina fusión Nikkei · Santa Cruz de la Sierra</title>
   <meta name="description" content="Hattori, restaurante de cocina fusión Nikkei en Santa Cruz de la Sierra. Rolls, ceviches, causas, ramen y platos para compartir en Equipetrol y Las Palmas. Cocina con Sentimiento. Pide por WhatsApp o con HattorIA.">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="theme-color" content="#0c0b0a">
   <link rel="canonical" href="https://hattori-rose.vercel.app/">
   <meta property="og:type" content="restaurant">
   <meta property="og:title" content="Hattori · Cocina fusión Nikkei · Santa Cruz">
@@ -16,9 +16,16 @@
   <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <script>
+    /* Noren entrance: once per session, never with reduced motion. Pure CSS opens it, JS only cleans up. */
+    try { if (!sessionStorage.getItem("hattori.noren") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro"); } catch (e) {}
+    document.documentElement.classList.add("js");
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Allura&family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Allura&family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Yuji+Syuku&display=swap&text=%E3%80%86%E3%81%84%E3%81%86%E3%81%94%E3%81%95%E3%81%97%E3%81%9B%E3%81%9D%E3%81%A1%E3%81%A3%E3%81%A6%E3%81%B8%E3%81%BE%E3%82%81%E3%82%83%E3%82%89%E3%82%8A%E3%82%92%E3%82%A8%E3%82%AD%E3%82%B9%E3%83%88%E3%83%91%E3%83%9A%E3%83%9E%E3%83%A9%E3%83%AB%E3%83%AD%E4%B8%80%E4%B8%89%E4%B8%8B%E4%B8%BC%E4%BA%8C%E4%BA%94%E4%BB%98%E4%BD%9C%E4%BE%9B%E5%85%AD%E5%85%B1%E5%88%BA%E5%89%8D%E5%8F%97%E5%90%88%E5%91%B3%E5%9B%9B%E5%9B%9E%E5%A5%BD%E5%AD%90%E5%B7%BB%E5%BA%8F%E5%BE%A1%E5%BF%83%E6%8F%A1%E6%96%87%E6%96%99%E6%96%B0%E6%97%A5%E6%98%A0%E6%9C%8D%E6%B3%A8%E6%B8%A9%E7%89%A9%E7%89%B9%E7%90%86%E7%94%98%E7%9B%9B%E7%A5%A8%E7%B3%BB%E7%B5%90%E8%8F%9C%E8%BA%AB%E8%BB%A2%E8%BE%BC%E9%81%B8%E9%83%A8%E9%85%A2" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/plate-fettuccine.webp">
   <link rel="stylesheet" href="css/styles.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Restaurant","name":"Hattori","servesCuisine":["Nikkei","Japanese","Peruvian","Sushi"],
@@ -33,32 +40,38 @@
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
-<!-- Info bar (Monte-style flanks) -->
-<div class="topbar" role="note">
-  <div class="wrap topbar__in">
-    <a href="#sucursales" class="topbar__status"><span class="dot" data-live-dot></span><span data-live-text>Consultando horario…</span></a>
-    <span class="topbar__slogan">Cocina con Sentimiento · Fusión Nikkei</span>
-    <a class="topbar__tel" href="https://wa.me/59162098707" target="_blank" rel="noopener">WhatsApp 62098707</a>
-  </div>
+<!-- Noren: the split curtain at the door of every Japanese restaurant. Parts on its own. -->
+<div class="noren" data-noren aria-hidden="true">
+  <div class="noren__rod"></div>
+  <div class="noren__panel noren__panel--l"><span class="noren__kanji">服</span></div>
+  <div class="noren__panel noren__panel--r"><span class="noren__kanji">部</span></div>
+  <p class="noren__hello"><span lang="ja">いらっしゃいませ</span><small>Bienvenidos a Hattori</small></p>
 </div>
+
+<!-- Brush filter for the ensō + washi grain overlay -->
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+</svg>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr__in">
     <div class="hdr__left">
       <button class="iconbtn hdr__burger" id="burger" aria-expanded="false" aria-controls="navpanel" aria-label="Abrir menú">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8h18M3 16h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
       <nav class="hdr__nav" aria-label="Principal">
-        <a href="#carta">Carta</a><a href="#mediodia">Medio día</a><a href="#sucursales">Sucursales</a><a href="#pedir">Pedir</a>
+        <a href="#firmas">Firmas</a><a href="#carta">Carta</a><a href="#mediodia">Medio día</a><a href="#sucursales">Sucursales</a><a href="#pedir">Pedir</a>
       </nav>
     </div>
     <a href="#top" class="wordmark" aria-label="Hattori, inicio">
       <img class="wordmark__logo" src="assets/brand/logo-gold.png" alt="" width="900" height="545">
     </a>
     <div class="hdr__right">
+      <a href="#sucursales" class="livechip"><span class="dot" data-live-dot></span><span data-live-text>Consultando horario…</span></a>
       <button class="pill pill--ai" data-open-chat><span class="spark" aria-hidden="true">✦</span><span>HattorIA</span></button>
       <button class="iconbtn bagbtn" data-open-cart aria-label="Ver mi pedido">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
         <span class="bagbtn__n" data-cart-count hidden>0</span>
       </button>
     </div>
@@ -67,43 +80,69 @@
 
 <div class="navpanel" id="navpanel" hidden>
   <nav aria-label="Menú móvil">
-    <a href="#carta">Carta</a><a href="#mediodia">Medio día</a><a href="#firmas">Firmas</a><a href="#sucursales">Sucursales</a><a href="#experiencia">Experiencia</a><a href="#pedir">Pedir por WhatsApp</a>
+    <a href="#firmas"><i lang="ja">一</i>Firmas</a><a href="#carta"><i lang="ja">二</i>Carta</a><a href="#mediodia"><i lang="ja">三</i>Medio día</a><a href="#experiencia"><i lang="ja">四</i>Experiencia</a><a href="#sucursales"><i lang="ja">五</i>Sucursales</a><a href="#pedir"><i lang="ja">六</i>Pedir por WhatsApp</a>
     <button data-open-chat class="navpanel__ai">✦ HattorIA</button>
   </nav>
 </div>
 
+<!-- Course rail: the page is served like an omakase, one course at a time -->
+<nav class="rail" aria-label="Tiempos de la experiencia" data-rail>
+  <a href="#top" data-rail-for="top"><i lang="ja">序</i><span>Inicio</span></a>
+  <a href="#firmas" data-rail-for="firmas"><i lang="ja">一</i><span>Firmas</span></a>
+  <a href="#carta" data-rail-for="carta"><i lang="ja">二</i><span>Carta</span></a>
+  <a href="#mediodia" data-rail-for="mediodia"><i lang="ja">三</i><span>Medio día</span></a>
+  <a href="#experiencia" data-rail-for="experiencia"><i lang="ja">四</i><span>Experiencia</span></a>
+  <a href="#sucursales" data-rail-for="sucursales"><i lang="ja">五</i><span>Sucursales</span></a>
+  <a href="#pedir" data-rail-for="pedir"><i lang="ja">六</i><span>Pedir</span></a>
+</nav>
+
 <main id="main">
-  <!-- HERO -->
+  <!-- 序 HERO: ensō brushed in gold around a slowly turning plate -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="hero__bg" aria-hidden="true"><img class="hero__photo" src="assets/img/acevichado-roll-lg.webp" alt="" width="1200" height="1600" fetchpriority="high"><span class="hero__shade"></span></div>
+    <span class="hero__ghost" aria-hidden="true" lang="ja">服部</span>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="kicker">Cocina fusión Nikkei · Santa Cruz de la Sierra</p>
-        <h1 id="hero-title" class="hero__title"><span class="script">Cocina con</span> Sentimiento.</h1>
-        <p class="hero__tag">Una marca · Una cultura · Historias infinitas</p>
+        <p class="kicker"><span class="kicker__line"></span>Cocina fusión Nikkei · Santa Cruz de la Sierra</p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="script hero__script">Cocina con</span>
+          <span class="hero__big"><span class="split">Sentimiento.</span></span>
+        </h1>
         <p class="hero__lede">La intensidad peruana con la precisión japonesa. Rolls, ceviches, causas, ramen y platos para compartir en Equipetrol y Las Palmas.</p>
         <div class="hero__ctas">
-          <a href="#carta" class="btn btn--red btn--lg">Ver la carta</a>
-          <button class="btn btn--ghost btn--lg" data-open-chat>Pedir con HattorIA ✦</button>
+          <a href="#carta" class="btn btn--gold btn--lg">Ver la carta</a>
+          <button class="btn btn--ghost btn--lg" data-open-chat>Pedir con HattorIA <span class="spark" aria-hidden="true">✦</span></button>
         </div>
       </div>
-      <div class="stack" id="stack" aria-roledescription="carrusel" aria-label="Firmas de la casa">
-        <div class="stack__cards" data-stack></div>
-        <div class="stack__ctrl">
-          <button class="roundbtn" data-stack-prev aria-label="Anterior">←</button>
-          <span class="stack__count" data-stack-count>1 / 3</span>
-          <button class="roundbtn" data-stack-next aria-label="Siguiente">→</button>
+
+      <figure class="stage" data-stage>
+        <div class="stage__tilt" data-tilt>
+          <svg class="enso" viewBox="0 0 500 500" aria-hidden="true">
+            <defs>
+              <mask id="enso-draw" maskUnits="userSpaceOnUse"><circle class="enso__mask" cx="250" cy="250" r="200" fill="none" stroke="#fff" stroke-width="70" transform="rotate(-62 250 250)"/></mask>
+              <path id="ring-path" d="M250 250 m-232 0 a232 232 0 1 1 464 0 a232 232 0 1 1 -464 0"/>
+            </defs>
+            <g class="enso__ring"><text><textPath href="#ring-path" textLength="1440">AJÍ AMARILLO · LECHE DE TIGRE · SHARI · SALMÓN · PALTA · ROCOTO · HUANCAÍNA · TARE · LANGOSTINO · NORI · </textPath></text></g>
+            <path class="enso__stroke" mask="url(#enso-draw)" filter="url(#brush)" d="M354.4 69.2 L361.2 72.2 L367.8 75.5 L374.0 79.5 L380.3 83.5 L386.2 88.0 L393.2 91.4 L398.4 96.8 L405.3 100.6 L410.4 106.1 L416.0 111.3 L421.4 116.7 L425.5 123.2 L431.3 128.4 L435.6 134.8 L440.5 140.8 L444.3 147.6 L447.8 154.4 L452.7 160.7 L455.9 167.8 L459.0 174.9 L463.0 181.9 L464.8 189.5 L468.0 196.8 L469.7 204.5 L471.8 212.1 L473.2 219.9 L473.8 227.8 L474.7 235.7 L476.4 243.5 L476.6 251.5 L476.6 259.4 L476.0 267.4 L476.3 275.4 L474.5 283.2 L472.6 291.0 L472.3 299.1 L469.8 306.7 L467.4 314.3 L464.2 321.6 L461.3 329.0 L458.8 336.5 L455.0 343.5 L452.4 351.1 L447.7 357.6 L444.6 364.9 L440.6 371.7 L434.9 377.5 L430.6 384.1 L425.5 390.2 L419.5 395.4 L414.4 401.3 L408.8 406.9 L402.6 411.8 L397.0 417.2 L391.4 422.7 L384.7 426.8 L377.9 430.7 L371.9 435.7 L365.1 439.5 L357.6 442.2 L350.6 445.5 L343.2 447.9 L336.2 451.0 L328.9 453.5 L321.5 455.6 L314.3 458.0 L307.0 460.2 L299.4 461.5 L291.9 462.6 L284.3 463.4 L276.9 465.6 L269.2 465.1 L261.6 464.5 L254.0 464.9 L246.5 464.8 L238.9 464.5 L231.5 463.1 L224.1 461.9 L216.5 461.7 L209.2 460.1 L202.1 457.4 L194.8 455.7 L187.6 453.7 L180.8 450.3 L173.4 448.8 L166.7 445.6 L160.0 442.3 L153.7 438.1 L147.5 434.1 L141.2 430.2 L134.6 426.7 L128.4 422.7 L122.2 418.7 L116.9 413.4 L111.8 407.9 L106.5 402.8 L100.5 398.4 L95.7 392.8 L90.7 387.4 L86.6 381.1 L81.4 375.8 L77.6 369.5 L73.8 363.2 L69.9 357.0 L66.1 350.6 L62.8 344.1 L60.2 337.2 L58.0 330.1 L53.8 323.9 L52.3 316.6 L49.4 309.8 L48.4 302.5 L47.7 295.2 L44.6 288.4 L43.7 281.1 L43.0 273.8 L42.7 266.4 L43.1 259.1 L42.7 251.9 L43.1 244.6 L43.2 237.3 L44.2 230.1 L44.4 222.8 L45.8 215.7 L47.7 208.6 L50.1 201.7 L52.0 194.8 L54.2 187.9 L56.9 181.2 L58.8 174.2 L62.4 167.9 L65.0 161.2 L69.3 155.3 L73.1 149.2 L76.1 142.6 L80.2 136.8 L84.4 130.9 L89.2 125.6 L93.9 120.2 L99.0 115.2 L103.6 109.8 L108.7 104.8 L114.3 100.4 L119.7 95.8 L125.7 92.0 L132.0 88.6 L138.1 85.1 L143.8 81.1 L149.3 76.6 L156.2 74.4 L162.5 71.5 L168.4 67.6 L175.3 66.0 L182.0 64.1 L188.3 60.9 L195.5 60.7 L202.2 58.8 L209.1 57.9 L215.8 56.5 L222.6 55.4 L223.0 58.2 L216.5 60.3 L209.7 61.0 L203.3 63.1 L196.7 64.7 L190.4 67.3 L184.1 69.6 L177.6 71.5 L171.7 75.0 L166.0 78.7 L159.6 81.0 L154.0 84.7 L148.2 88.0 L143.0 92.3 L137.5 96.1 L132.9 101.1 L127.0 104.5 L122.9 109.9 L117.5 113.8 L112.7 118.5 L108.6 123.8 L104.3 128.8 L100.4 134.3 L96.8 139.9 L92.6 145.0 L89.6 151.0 L86.1 156.6 L82.7 162.3 L79.9 168.3 L77.4 174.5 L75.3 180.7 L72.7 186.8 L70.2 193.0 L69.6 199.7 L68.3 206.1 L66.4 212.4 L64.8 218.8 L64.2 225.4 L63.9 232.0 L62.8 238.5 L63.4 245.1 L63.2 251.7 L63.9 258.2 L65.2 264.7 L64.8 271.3 L65.9 277.7 L68.0 284.0 L69.2 290.4 L70.6 296.7 L73.1 302.8 L74.0 309.3 L77.3 315.0 L79.7 321.1 L83.1 326.6 L84.8 333.0 L89.2 338.0 L91.4 344.2 L94.7 349.7 L99.4 354.4 L103.1 359.6 L106.4 365.3 L111.1 369.8 L115.9 374.0 L119.9 379.2 L124.7 383.5 L129.5 387.7 L135.0 391.1 L139.6 395.6 L145.2 398.8 L149.8 403.5 L155.3 406.8 L161.3 409.4 L166.5 413.1 L172.6 415.4 L178.4 418.0 L184.2 420.8 L190.3 422.9 L196.3 425.3 L202.3 427.7 L208.7 428.7 L215.1 429.7 L221.2 431.8 L227.8 431.7 L234.1 432.7 L240.5 435.0 L247.0 433.3 L253.5 434.3 L260.0 434.5 L266.4 434.2 L272.9 433.8 L279.4 432.7 L285.9 432.3 L292.2 430.4 L299.0 430.7 L305.2 428.5 L311.5 426.6 L317.5 424.0 L323.8 422.1 L330.0 419.8 L336.3 417.7 L342.0 414.2 L347.8 411.0 L353.5 407.7 L358.8 403.7 L364.8 400.8 L370.0 396.5 L375.6 392.8 L380.9 388.7 L385.3 383.6 L390.6 379.4 L395.0 374.4 L398.8 368.8 L404.3 364.6 L408.0 358.9 L411.9 353.4 L415.8 347.9 L419.3 342.1 L422.8 336.3 L425.4 330.0 L428.8 324.1 L430.6 317.5 L433.5 311.3 L435.5 304.9 L436.6 298.1 L439.3 291.8 L440.8 285.2 L441.6 278.4 L442.6 271.6 L442.9 264.8 L443.3 258.1 L443.0 251.3 L443.3 244.5 L443.7 237.6 L442.8 230.9 L442.1 224.1 L439.8 217.6 L438.9 210.9 L438.2 204.1 L436.2 197.6 L433.9 191.2 L431.4 184.9 L429.3 178.4 L426.1 172.4 L423.4 166.2 L419.7 160.5 L416.6 154.5 L413.6 148.4 L410.0 142.7 L405.5 137.7 L400.9 132.7 L396.3 127.8 L392.4 122.3 L388.2 117.0 L383.1 112.6 L378.4 107.8 L373.0 103.8 L368.0 99.3 L362.6 95.2 L356.6 92.0 L350.7 88.9 L345.2 85.1 Z"/>
+          </svg>
+          <div class="plate"><img class="plate__img" src="assets/img/plate-fettuccine.webp" alt="Fettuccine Saltado de Hattori visto desde arriba: lomo saltado sobre fettuccine en salsa huancaína" width="900" height="900" fetchpriority="high"></div>
+          <span class="hanko hanko--hero" aria-hidden="true" lang="ja">服部</span>
+          <span class="fleck" style="--x:8%;--y:20%;--d:0s" aria-hidden="true"></span><span class="fleck" style="--x:88%;--y:14%;--d:-2s" aria-hidden="true"></span>
+          <span class="fleck" style="--x:94%;--y:62%;--d:-4s" aria-hidden="true"></span><span class="fleck" style="--x:4%;--y:74%;--d:-1s" aria-hidden="true"></span>
+          <span class="fleck" style="--x:60%;--y:96%;--d:-3s" aria-hidden="true"></span><span class="fleck" style="--x:30%;--y:2%;--d:-5s" aria-hidden="true"></span>
         </div>
-      </div>
+        <figcaption class="stage__cap" data-hero-dish></figcaption>
+      </figure>
     </div>
 
-    <!-- Order box (Uber Eats / DoorDash pattern) -->
+    <a class="scrollcue" href="#manifiesto" aria-label="Seguir bajando"><span lang="ja">下へ</span><i></i></a>
+
+    <!-- Order ticket (Uber Eats / DoorDash segmented control, as a paper slip) -->
     <form class="orderbox" id="orderbox" aria-label="¿Cómo quieres tu pedido?">
-      <p class="orderbox__title">¿Cómo quieres tu pedido?</p>
+      <p class="orderbox__title"><span lang="ja" class="orderbox__jp">注文</span>¿Cómo quieres tu pedido?</p>
       <div class="seg" role="radiogroup" aria-label="Tipo de pedido">
-        <label><input type="radio" name="ob-intent" value="delivery" checked><span>🛵 Delivery</span></label>
-        <label><input type="radio" name="ob-intent" value="pickup"><span>🥢 Retiro</span></label>
-        <label><input type="radio" name="ob-intent" value="reserva"><span>🍶 Mesa</span></label>
+        <label><input type="radio" name="ob-intent" value="delivery" checked><span>Delivery</span></label>
+        <label><input type="radio" name="ob-intent" value="pickup"><span>Retiro</span></label>
+        <label><input type="radio" name="ob-intent" value="reserva"><span>Mesa</span></label>
       </div>
       <div class="orderbox__row">
         <label class="sr" for="ob-branch">Sucursal</label>
@@ -114,27 +153,66 @@
     </form>
   </section>
 
-  <!-- SIGNATURES (CHOPT/Chipotle big rows) -->
-  <section class="sec sec--paper" id="firmas" aria-labelledby="firmas-t">
-    <div class="wrap">
-      <header class="sechead reveal">
-        <p class="eyebrow">Los más pedidos</p>
-        <h2 id="firmas-t" class="display">Firmas de <span class="hl">la casa</span></h2>
-      </header>
-      <ol class="sigs" data-sigs></ol>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span lang="ja">いらっしゃいませ</span><b>✦</b><span>Bienvenidos</span><b>✦</b><span lang="ja">日系料理</span><b>✦</b><span>Cocina fusión Nikkei</span><b>✦</b><span lang="ja">心を込めて</span><b>✦</b><span>Cocina con sentimiento</span><b>✦</b>
+      <span lang="ja">いらっしゃいませ</span><b>✦</b><span>Bienvenidos</span><b>✦</b><span lang="ja">日系料理</span><b>✦</b><span>Cocina fusión Nikkei</span><b>✦</b><span lang="ja">心を込めて</span><b>✦</b><span>Cocina con sentimiento</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- Manifesto: chopsticks lifting a roll out of the darkness -->
+  <section class="manifesto" id="manifiesto" aria-labelledby="mani-t">
+    <div class="wrap manifesto__grid">
+      <div class="manifesto__copy">
+        <p class="eyebrow">Perú <span class="x">×</span> Japón</p>
+        <h2 id="mani-t" class="manifesto__text" data-words>La intensidad peruana con la precisión japonesa. Una marca, una cultura, historias infinitas.</h2>
+        <dl class="stats">
+          <div><dt>Platos en carta</dt><dd data-count="dishes">0</dd></div>
+          <div><dt>Sucursales</dt><dd data-count="branches">0</dd></div>
+          <div><dt>Sentimiento</dt><dd>∞</dd></div>
+        </dl>
+      </div>
+      <div class="manifesto__art" aria-hidden="true">
+        <img src="assets/img/acevichado-classic.webp" alt="" width="768" height="1024" loading="lazy">
+        <span class="manifesto__vert" lang="ja">日系料理</span>
+      </div>
     </div>
   </section>
 
-  <!-- MENU SHEET (Monte-style typeset menu) -->
+  <!-- 一 KAITEN: signatures travel past on a conveyor belt -->
+  <section class="sec kaiten" id="firmas" aria-labelledby="firmas-t">
+    <div class="wrap">
+      <header class="course reveal">
+        <span class="course__no" lang="ja">一</span>
+        <div class="course__txt">
+          <p class="eyebrow">Primer tiempo · Los más pedidos</p>
+          <h2 id="firmas-t" class="display">Firmas de <em>la casa</em></h2>
+        </div>
+        <span class="course__jp" lang="ja">回転</span>
+      </header>
+    </div>
+    <div class="belt" data-belt>
+      <ol class="belt__track" data-sigs></ol>
+    </div>
+    <div class="wrap kaiten__foot">
+      <p class="legend"><span>Como en un kaiten, el color del plato dice el precio:</span>
+        <i style="--rim:var(--kinari)"></i>hasta Bs 79 <i style="--rim:var(--shu)"></i>Bs 80–99 <i style="--rim:var(--gold)"></i>Bs 100 o más</p>
+      <p class="legend legend--hint">Pasa el cursor para detener la cinta</p>
+    </div>
+  </section>
+
+  <!-- 二 MENU: typeset carta on washi -->
   <section class="sec sec--washi" id="carta" aria-labelledby="carta-t">
     <div class="wrap">
-      <header class="sechead sechead--row reveal">
-        <div>
-          <p class="eyebrow">La carta</p>
-          <h2 id="carta-t" class="display">Carta <span class="hl">Nikkei</span></h2>
+      <header class="course course--row reveal">
+        <span class="course__no" lang="ja">二</span>
+        <div class="course__txt">
+          <p class="eyebrow">Segundo tiempo · La carta</p>
+          <h2 id="carta-t" class="display">Carta <em>Nikkei</em></h2>
         </div>
         <div class="menutools">
           <label class="search"><span class="sr">Buscar en la carta</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             <input type="search" placeholder="Buscar: acevichado, ceviche, ramen…" data-menu-search>
           </label>
         </div>
@@ -145,32 +223,44 @@
     </div>
   </section>
 
-  <!-- LUNCH (official "Carta del medio día") -->
-  <section class="sec sec--ink lunch" id="mediodia" aria-labelledby="md-t">
+  <!-- 三 LUNCH: the Carta del Medio Día served as a bento -->
+  <section class="sec lunch" id="mediodia" aria-labelledby="md-t">
     <div class="wrap lunch__grid">
-      <header class="reveal">
-        <p class="eyebrow">Al mediodía</p>
-        <h2 id="md-t" class="display"><span class="script">Carta</span> del Medio Día</h2>
-        <p class="sub">Clásicos peruanos con el toque Hattori. Consulta disponibilidad en tu sucursal.</p>
-        <a class="btn btn--ghost" href="https://drive.google.com/file/d/1Mo19I454837RuwAeT_jHFb5JSHRqbAwa/view" target="_blank" rel="noopener">Ver carta en PDF ↗</a>
+      <header class="course course--stack reveal">
+        <span class="course__no" lang="ja">三</span>
+        <div class="course__txt">
+          <p class="eyebrow">Tercer tiempo · Al mediodía</p>
+          <h2 id="md-t" class="display"><span class="script">Carta</span> del Medio Día</h2>
+          <p class="sub">Clásicos peruanos con el toque Hattori, servidos como un bentō. Consulta disponibilidad en tu sucursal.</p>
+          <a class="btn btn--ghost" href="https://drive.google.com/file/d/1Mo19I454837RuwAeT_jHFb5JSHRqbAwa/view" target="_blank" rel="noopener">Ver carta en PDF ↗</a>
+        </div>
       </header>
-      <ol class="lunch__list" data-lunch></ol>
+      <div class="bento reveal">
+        <svg class="hashi" viewBox="0 0 400 60" aria-hidden="true"><defs><linearGradient id="hw" x1="0" x2="1"><stop offset="0" stop-color="#2a1a10"/><stop offset=".7" stop-color="#6b4526"/><stop offset="1" stop-color="#d3a334"/></linearGradient></defs><rect x="30" y="14" width="360" height="9" rx="4.5" fill="url(#hw)" transform="rotate(-2 210 18)"/><rect x="30" y="32" width="360" height="9" rx="4.5" fill="url(#hw)" transform="rotate(1 210 36)"/><rect x="300" y="40" width="60" height="16" rx="8" fill="#c8371d"/></svg>
+        <ol class="bento__box" data-lunch></ol>
+      </div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section class="sec sec--ink" id="experiencia" aria-labelledby="exp-t">
+  <!-- 四 EXPERIENCE -->
+  <section class="sec sec--ink exp-sec" id="experiencia" aria-labelledby="exp-t">
+    <span class="exp__kokoro" aria-hidden="true" lang="ja">心</span>
     <div class="wrap exp">
       <div class="exp__art reveal">
-        <video data-autoplay muted playsinline loop preload="none" poster="assets/video/experiencia.webp" width="540" height="960" aria-label="Video de la experiencia Hattori"><source src="assets/video/experiencia.mp4" type="video/mp4"></video>
+        <div class="katomado">
+          <video data-autoplay muted playsinline loop preload="none" poster="assets/video/experiencia.webp" width="540" height="960" aria-label="Video de la experiencia Hattori"><source src="assets/video/experiencia.mp4" type="video/mp4"></video>
+        </div>
+        <span class="exp__vert" lang="ja">心を込めて</span>
       </div>
       <div class="exp__copy reveal">
+        <span class="course__no course__no--sm" lang="ja">四</span>
         <p class="eyebrow" data-story-eyebrow></p>
         <h2 id="exp-t" class="display" data-story-title></h2>
-        <div data-story-paras></div>
+        <p class="exp__jp"><span lang="ja">心を込めて</span> · <i>kokoro wo komete</i>: con todo el corazón.</p>
+        <div class="exp__paras" data-story-paras></div>
         <blockquote class="quote" data-story-quote></blockquote>
         <div class="exp__ao">
-          <p class="kicker kicker--gold">After office</p>
+          <p class="kicker">After office</p>
           <p class="exp__aotxt">El mejor after office está en Hattori 🍹✨</p>
           <a href="#sucursales" class="btn btn--gold">Ver sucursales</a>
         </div>
@@ -178,16 +268,18 @@
     </div>
   </section>
 
-  <!-- BRANCHES -->
-  <section class="sec sec--paper" id="sucursales" aria-labelledby="suc-t">
+  <!-- 五 BRANCHES: a lantern is lit for every branch that is open right now -->
+  <section class="sec branches-sec" id="sucursales" aria-labelledby="suc-t">
     <div class="wrap">
-      <header class="sechead sechead--row reveal">
-        <div>
-          <p class="eyebrow">Te esperamos</p>
-          <h2 id="suc-t" class="display">Dos <span class="hl">sucursales</span></h2>
+      <header class="course course--row reveal">
+        <span class="course__no" lang="ja">五</span>
+        <div class="course__txt">
+          <p class="eyebrow">Quinto tiempo · Te esperamos</p>
+          <h2 id="suc-t" class="display">Dos <em>sucursales</em></h2>
         </div>
         <p class="clockpill" data-clock></p>
       </header>
+      <p class="sub branches__note">El farol encendido significa que la sucursal está abierta ahora mismo.</p>
       <div class="branches" data-branches></div>
     </div>
   </section>
@@ -195,24 +287,29 @@
   <!-- REELS -->
   <section class="sec sec--char" id="reels" aria-labelledby="reels-t">
     <div class="wrap">
-      <header class="sechead sechead--row reveal">
-        <div><p class="eyebrow">En video</p><h2 id="reels-t" class="display">Así se vive <span class="hl">Hattori</span></h2></div>
+      <header class="course course--row reveal">
+        <span class="course__no course__no--sm" lang="ja">映</span>
+        <div class="course__txt"><p class="eyebrow">En video</p><h2 id="reels-t" class="display">Así se vive <em>Hattori</em></h2></div>
         <div class="tools"><button class="roundbtn" data-reels-prev aria-label="Anterior">←</button><button class="roundbtn" data-reels-next aria-label="Siguiente">→</button></div>
       </header>
     </div>
     <div class="reels" data-reels></div>
   </section>
 
-  <!-- FUNNEL (DoorDash/Uber Eats checkout layout) -->
-  <section class="sec sec--ink" id="pedir" aria-labelledby="pedir-t">
+  <!-- 六 ORDER: the funnel is a paper order slip (denpyō) -->
+  <section class="sec sec--ink pedir-sec" id="pedir" aria-labelledby="pedir-t">
     <div class="wrap">
-      <header class="sechead reveal">
-        <p class="eyebrow">Pide en 4 pasos</p>
-        <h2 id="pedir-t" class="display">Tu pedido, <span class="hl">directo por WhatsApp</span></h2>
-        <p class="sub">Lo registramos, te damos un código para seguirlo y te abrimos WhatsApp con todo listo.</p>
+      <header class="course reveal">
+        <span class="course__no" lang="ja">六</span>
+        <div class="course__txt">
+          <p class="eyebrow">Sexto tiempo · Pide en 4 pasos</p>
+          <h2 id="pedir-t" class="display">Tu pedido, <em>directo por WhatsApp</em></h2>
+          <p class="sub">Lo registramos, te damos un código para seguirlo y te abrimos WhatsApp con todo listo.</p>
+        </div>
       </header>
       <div class="funnel">
         <form class="funnel__form" id="funnel" novalidate>
+          <div class="slip__head" aria-hidden="true"><span lang="ja">御注文票</span><span>Hattori · Nº <b data-slip-no>—</b></span></div>
           <ol class="steps" aria-label="Progreso">
             <li data-step-dot="1" class="on">Qué</li><li data-step-dot="2">Detalle</li><li data-step-dot="3">Tus datos</li><li data-step-dot="4">Enviar</li>
           </ol>
@@ -225,7 +322,7 @@
               <label class="choice"><input type="radio" name="intent" value="reserva"><span><b>Reservar mesa</b><small>Para comer aquí</small></span></label>
               <label class="choice"><input type="radio" name="intent" value="consulta"><span><b>Consulta</b><small>Pregúntanos lo que quieras</small></span></label>
             </div>
-            <div class="stepnav"><span></span><button type="button" class="btn btn--red" data-next>Siguiente →</button></div>
+            <div class="stepnav"><span></span><button type="button" class="btn btn--ink" data-next>Siguiente →</button></div>
           </fieldset>
 
           <fieldset class="step" data-step="2" hidden>
@@ -243,7 +340,7 @@
               <label>Tu consulta<textarea name="question" rows="3" placeholder="Escribe tu pregunta"></textarea></label>
               <button type="button" class="btn btn--ghost btn--sm" data-open-chat>O pregúntale a HattorIA ✦</button>
             </div>
-            <div class="stepnav"><button type="button" class="btn btn--ghost" data-prev>← Atrás</button><button type="button" class="btn btn--red" data-next>Siguiente →</button></div>
+            <div class="stepnav"><button type="button" class="btn btn--ghost" data-prev>← Atrás</button><button type="button" class="btn btn--ink" data-next>Siguiente →</button></div>
           </fieldset>
 
           <fieldset class="step" data-step="3" hidden>
@@ -262,7 +359,7 @@
             </div>
             <label>Nota (opcional)<input name="notes" placeholder="Sin cebolla, palitos extra…"></label>
             <p class="ferr" role="alert" data-ferr></p>
-            <div class="stepnav"><button type="button" class="btn btn--ghost" data-prev>← Atrás</button><button type="button" class="btn btn--red" data-next>Revisar →</button></div>
+            <div class="stepnav"><button type="button" class="btn btn--ghost" data-prev>← Atrás</button><button type="button" class="btn btn--ink" data-next>Revisar →</button></div>
           </fieldset>
 
           <fieldset class="step" data-step="4" hidden>
@@ -282,11 +379,12 @@
     </div>
   </section>
 
-  <!-- INSTAGRAM captions wall -->
+  <!-- 結 INSTAGRAM -->
   <section class="sec sec--washi" id="instagram" aria-labelledby="ig-t">
     <div class="wrap">
-      <header class="sechead sechead--row reveal">
-        <div><p class="eyebrow">@hattoribolivia</p><h2 id="ig-t" class="display">Historias <span class="hl">infinitas</span></h2></div>
+      <header class="course course--row reveal">
+        <span class="course__no course__no--sm" lang="ja">結</span>
+        <div class="course__txt"><p class="eyebrow">@hattoribolivia</p><h2 id="ig-t" class="display">Historias <em>infinitas</em></h2></div>
         <a class="btn btn--ink" href="https://www.instagram.com/hattoribolivia/" target="_blank" rel="noopener">Síguenos en Instagram ↗</a>
       </header>
       <div class="feed" data-feed></div>
@@ -295,10 +393,10 @@
 </main>
 
 <footer class="ftr">
-  <div class="brush-strip" aria-hidden="true"></div>
   <div class="wrap ftr__in">
-    <p class="ftr__sign"><span class="script">Cocina con</span> Sentimiento.</p>
-    <button class="btn btn--red" data-open-chat>¿Ayuda? Habla con HattorIA ›</button>
+    <p class="ftr__thanks" lang="ja" aria-hidden="true">ごちそうさま</p>
+    <p class="ftr__sign"><i>Gochisōsama</i>: gracias por la comida. <span class="script">Cocina con</span> Sentimiento.</p>
+    <button class="btn btn--gold" data-open-chat>¿Ayuda? Habla con HattorIA ✦</button>
     <div class="ftr__cols">
       <details><summary>Carta</summary><a href="#firmas">Firmas</a><a href="#carta">Carta completa</a><a href="#mediodia">Medio día</a><a href="https://drive.google.com/file/d/11QA1bIWh5DsfS1m7LhRAAiwc6NwExNft/view" target="_blank" rel="noopener">Menú PDF</a></details>
       <details><summary>Pedidos</summary><a href="#pedir">Delivery</a><a href="#pedir">Retiro</a><a href="#pedir">Reservar mesa</a></details>
@@ -326,7 +424,7 @@
   <div class="drawer__body" data-cart-body></div>
   <footer class="drawer__ft">
     <div class="drawer__tot"><span>Total</span><b data-cart-total>Bs 0</b></div>
-    <a href="#pedir" class="btn btn--red btn--block" data-cart-go>Continuar pedido →</a>
+    <a href="#pedir" class="btn btn--gold btn--block" data-cart-go>Continuar pedido →</a>
     <button class="btn btn--ghost btn--block btn--sm" data-open-chat>Terminar con HattorIA ✦</button>
   </footer>
 </aside>
