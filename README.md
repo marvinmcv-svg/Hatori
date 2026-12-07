@@ -7,7 +7,7 @@ Website + **HattorIA** (AI ordering assistant with voice) + WhatsApp ordering fu
 
 ## Stack
 
-Static site with no build step (HTML + CSS + vanilla JS), Vercel serverless functions for the assistant (`api/`), Supabase (Postgres + Auth + Realtime) for orders. Node ≥ 20.
+Static site with no build step (HTML + CSS + vanilla JS) served by a **Cloudflare Worker** (Workers Static Assets), which also runs the assistant endpoint (`api/`), Supabase (Postgres + Auth + Realtime) for orders. Node ≥ 20.
 
 ```
 index.html               homepage + SEO (Open Graph, schema.org Restaurant)
@@ -15,6 +15,8 @@ css/styles.css           design system (tokens at the top)
 js/data.js               ALL content + catalog(): shared by the site, HattorIA's tools AND the DB seed
 js/config.js             public backend config (Supabase URL + publishable key, siteUrl)
 js/app.js                rendering, cart, WhatsApp funnel, live open/closed, chat UI + voice
+worker/index.js          Cloudflare Worker: serves the site, routes /api/hattoria to api/hattoria.js
+wrangler.jsonc           Worker config · .assetsignore keeps api/, supabase/, tests/… private · _headers adds noindex
 api/hattoria.js          assistant endpoint: tool-calling loop, streams NDJSON
 api/_tools.js            deterministic tools (menu, cart, order, handoff…) + JSON schemas
 api/_prompt.js           system prompt + live context
@@ -58,7 +60,7 @@ UX patterns kept from Mobbin references: bag slide-over and order-context bar (s
 - Voice mode: Web Speech API (push-to-talk, hands-free, barge-in, Bolivian Spanish, "Bs 95" read as "95 bolivianos").
 - **Teaching it new words:** search the function logs for `{"evt":"hattoria_miss"…}`, add the word to `SYNONYMS` in `api/_tools.js`, and add a test.
 
-| Variable (Vercel → Settings → Environment Variables) | Purpose |
+| Secret (Cloudflare → Workers → hattori → Settings → Variables and Secrets, or `npx wrangler secret put NAME`) | Purpose |
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude key |
 | `HATTORIA_MODEL` / `HATTORIA_VOICE_MODEL` | optional overrides (defaults `claude-sonnet-5-5` / `claude-haiku-5-5`) |
@@ -91,8 +93,21 @@ The 4-step funnel (Qué → Detalle → Tus datos → Enviar) records the order 
 ```bash
 npm install
 npm test
-npx vercel dev
+npm run dev
 ```
+
+`npm run dev` starts `wrangler dev` on http://localhost:8787. Put local secrets in `.dev.vars` (git-ignored), e.g. `ANTHROPIC_API_KEY=…`.
+
+## Deploy (Cloudflare Workers)
+
+Either connect the GitHub repo once in the Cloudflare dashboard (Workers & Pages → Create → Import a repository → this repo; build command empty, deploy command `npx wrangler deploy`), so every push deploys, or deploy by hand:
+
+```bash
+npx wrangler login
+npm run deploy
+```
+
+Then add the secrets above, and if the site's address changes, update `siteUrl` in `js/config.js` and the canonical / `og:image` URLs in `index.html`.
 
 ## Sources and what is real
 

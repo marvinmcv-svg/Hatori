@@ -1,0 +1,18 @@
+{
+  // Hattori on Cloudflare Workers: static site (Workers Static Assets) + /api/hattoria
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hattori",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+  // Secrets (set in the dashboard or with `npx wrangler secret put NAME`):
+  // ANTHROPIC_API_KEY, optional NVIDIA_API_KEY, HATTORIA_PROVIDER,
+  // HATTORIA_MODEL, HATTORIA_VOICE_MODEL, HATTORIA_NVIDIA_MODEL,
+  // SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY
+}

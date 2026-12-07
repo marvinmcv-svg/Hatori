@@ -1,0 +1,4 @@
+/admin/*
+  X-Robots-Tag: noindex
+/seguimiento/*
+  X-Robots-Tag: noindex

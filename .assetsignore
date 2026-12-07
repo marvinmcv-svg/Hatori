@@ -1,0 +1,21 @@
+# Files that must NOT be published as static assets
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+.vercel
+.env*
+.dev.vars*
+node_modules
+api
+worker
+supabase
+scripts
+tests
+docs
+README.md
+package.json
+package-lock.json
+wrangler.jsonc
+vercel.json
